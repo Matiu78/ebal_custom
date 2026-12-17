@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_raffle_ticket_user,raffle ticket user,model_madbike_raffle_ticket,sales_team.group_sale_salesman,1,1,1,1
+access_raffle_ticket_account,raffle ticket invoicing,model_madbike_raffle_ticket,account.group_account_invoice,1,0,0,0

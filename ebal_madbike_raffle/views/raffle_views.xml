@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_raffle_ticket_list" model="ir.ui.view">
+        <field name="name">madbike.raffle.ticket.list</field>
+        <field name="model">madbike.raffle.ticket</field>
+        <field name="arch" type="xml">
+            <list editable="top" decoration-muted="state == 'reserved'">
+                <field name="number"/>
+                <field name="state"/>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <field name="origin"/>
+                <field name="reserved_until" optional="hide"/>
+                <field name="create_date" string="Fecha" optional="show" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_raffle_ticket_search" model="ir.ui.view">
+        <field name="name">madbike.raffle.ticket.search</field>
+        <field name="model">madbike.raffle.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="number"/>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <filter name="sold" string="Vendidos" domain="[('state', '=', 'sold')]"/>
+                <filter name="reserved" string="Reservados" domain="[('state', '=', 'reserved')]"/>
+                <filter name="group_partner" string="Cliente" context="{'group_by': 'partner_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_raffle_ticket" model="ir.actions.act_window">
+        <field name="name">Boletos del sorteo</field>
+        <field name="res_model">madbike.raffle.ticket</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aún no hay números reservados ni vendidos</p>
+            <p>Los números del 1 al 10000 que no están aquí están libres. Para vender uno pagado
+               por transferencia, toca «Nuevo», escribe el número y el cliente.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_raffle_ticket" name="Boletos del sorteo" parent="sale.sale_order_menu"
+              action="action_raffle_ticket" sequence="90"/>
+
+    <record id="view_order_form_raffle" model="ir.ui.view">
+        <field name="name">sale.order.form.raffle</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_raffle_tickets" type="object" class="oe_stat_button"
+                        icon="fa-ticket" invisible="not raffle_ticket_count">
+                    <field name="raffle_ticket_count" widget="statinfo" string="Boletos"/>
+                </button>
+            </div>
+            <field name="payment_term_id" position="after">
+                <field name="raffle_numbers" placeholder="Ej: 7, 2027, 777"/>
+            </field>
+            <header position="inside">
+                <button name="action_raffle_assign" type="object" string="Asignar números del sorteo"
+                        invisible="state != 'sale'"/>
+            </header>
+        </field>
+    </record>
+
+    <record id="product_template_form_raffle" model="ir.ui.view">
+        <field name="name">product.template.form.raffle</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <group name="sale" position="inside">
+                <field name="raffle_is_ticket"/>
+                <field name="raffle_tickets" invisible="raffle_is_ticket"/>
+            </group>
+        </field>
+    </record>
+</odoo>

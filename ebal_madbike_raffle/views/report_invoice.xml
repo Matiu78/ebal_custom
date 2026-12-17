@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Solo en el PDF: el XML del SRI limita cada dato adicional a 300 caracteres. -->
+    <template id="report_invoice_footer_raffle" inherit_id="ebal_l10n_ec_edi.report_invoice_footer_ec_ride">
+        <xpath expr="//t[@t-if='additional_info']" position="after">
+            <t t-set="raffle_numbers" t-value="o._raffle_numbers_text()"/>
+            <div t-if="raffle_numbers" style="font-size: 11px; margin-top: 6px;">
+                <div class="ec-ride-footer-title">Números del sorteo</div>
+                <span t-esc="raffle_numbers"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>
